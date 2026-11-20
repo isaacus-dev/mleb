@@ -1,7 +1,7 @@
 {
   "dataset_revision": "436d6a79d06cac556799e9e0be54a6fb90bf7182",
   "task_name": "uk-legislative-long-titles",
-  "mteb_version": "1.38.49",
+  "mteb_version": "2.27.18",
   "scores": {
     "test": [
       {
@@ -26,6 +26,7 @@
         "recall_at_20": 1.0,
         "recall_at_100": 1.0,
         "recall_at_1000": 1.0,
+        "accuracy": 0.97436,
         "precision_at_1": 0.97436,
         "precision_at_3": 0.32906,
         "precision_at_5": 0.2,
@@ -109,21 +110,21 @@
         "nauc_precision_at_3_max": 1.0,
         "nauc_precision_at_3_std": 1.0,
         "nauc_precision_at_3_diff1": 1.0,
-        "nauc_precision_at_5_max": 1.0,
-        "nauc_precision_at_5_std": 1.0,
-        "nauc_precision_at_5_diff1": 1.0,
-        "nauc_precision_at_10_max": 1.0,
-        "nauc_precision_at_10_std": 1.0,
-        "nauc_precision_at_10_diff1": 1.0,
-        "nauc_precision_at_20_max": 1.0,
-        "nauc_precision_at_20_std": 1.0,
-        "nauc_precision_at_20_diff1": 1.0,
+        "nauc_precision_at_5_max": 3.0,
+        "nauc_precision_at_5_std": 3.0,
+        "nauc_precision_at_5_diff1": 3.0,
+        "nauc_precision_at_10_max": 3.0,
+        "nauc_precision_at_10_std": 3.0,
+        "nauc_precision_at_10_diff1": 3.0,
+        "nauc_precision_at_20_max": 3.0,
+        "nauc_precision_at_20_std": 3.0,
+        "nauc_precision_at_20_diff1": 3.0,
         "nauc_precision_at_100_max": 1.0,
         "nauc_precision_at_100_std": 1.0,
         "nauc_precision_at_100_diff1": 1.0,
-        "nauc_precision_at_1000_max": 1.0,
-        "nauc_precision_at_1000_std": 1.0,
-        "nauc_precision_at_1000_diff1": 1.0,
+        "nauc_precision_at_1000_max": NaN,
+        "nauc_precision_at_1000_std": NaN,
+        "nauc_precision_at_1000_diff1": NaN,
         "nauc_mrr_at_1_max": 1.0,
         "nauc_mrr_at_1_std": 1.0,
         "nauc_mrr_at_1_diff1": 1.0,
@@ -145,14 +146,60 @@
         "nauc_mrr_at_1000_max": 1.0,
         "nauc_mrr_at_1000_std": 1.0,
         "nauc_mrr_at_1000_diff1": 1.0,
+        "hit_rate_at_1": 0.97436,
+        "hit_rate_at_3": 0.98718,
+        "hit_rate_at_5": 1.0,
+        "hit_rate_at_10": 1.0,
+        "hit_rate_at_20": 1.0,
+        "hit_rate_at_100": 1.0,
+        "hit_rate_at_1000": 1.0,
         "main_score": 0.98797,
         "hf_subset": "default",
         "languages": [
           "eng-Latn"
-        ]
+        ],
+        "mteb_version": "2.27.18"
       }
     ]
   },
-  "evaluation_time": 43.958866119384766,
-  "kg_co2_emissions": null
+  "evaluation_time": 32.611116349929944,
+  "kg_co2_emissions": null,
+  "date": 1795144678.061081,
+  "evaluation_phases": [
+    {
+      "name": "Data loading",
+      "start": 4.3869949877262115e-06,
+      "end": 7.348206892143935,
+      "split": "",
+      "subset": ""
+    },
+    {
+      "name": "Dataset transform",
+      "start": 7.348216757178307,
+      "end": 7.3482180391438305,
+      "split": "",
+      "subset": ""
+    },
+    {
+      "name": "Encoding queries",
+      "start": 7.365905818995088,
+      "end": 21.100190750090405,
+      "split": "test",
+      "subset": "default"
+    },
+    {
+      "name": "Searching corpus",
+      "start": 21.101197673007846,
+      "end": 32.57568848901428,
+      "split": "test",
+      "subset": "default"
+    },
+    {
+      "name": "Scoring",
+      "start": 32.57616891898215,
+      "end": 32.6069724119734,
+      "split": "test",
+      "subset": "default"
+    }
+  ]
 }

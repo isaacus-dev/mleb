@@ -6,6 +6,35 @@ MODEL_CONFIGS = [
     # Embedders
     # | Isaacus
     MLEBEvaluationModelConfig(
+        id="kanon-2.5-embedder",
+        provider="isaacus",
+        model_framework="isaacus",
+        model_type="embedder",
+        batch_size=16,
+        mteb_metadata={
+            "name": "isaacus/kanon-2.5-embedder",
+            "revision": "1",
+            "release_date": None,
+            "languages": None,
+            "n_parameters": None,
+            "memory_usage_mb": None,
+            "max_tokens": 16_384,
+            "embed_dim": 1_792,
+            "license": None,
+            "open_weights": None,
+            "public_training_data": None,
+            "public_training_code": None,
+            "framework": ["API"],
+            "reference": None,
+            "similarity_fn_name": "cosine",
+            "use_instructions": None,
+            "training_datasets": None,
+            "adapted_from": None,
+            "superseded_by": None,
+            "loader": None,
+        },
+    ),
+    MLEBEvaluationModelConfig(
         id="kanon-2-embedder",
         provider="isaacus",
         model_framework="isaacus",
@@ -47,8 +76,8 @@ MODEL_CONFIGS = [
         encode_kwargs={"task": "retrieval"},
         encode_kwargs_remap={
             ("prompt", "Query: "): {"task": "retrieval", "prompt_name": "query"},
-            ("prompt", "Passage: "): {"task": "retrieval", "prompt_name": "passage"},
-            ("prompt", ""): {"task": "retrieval", "prompt_name": "passage"},
+            ("prompt", "Document: "): {"task": "retrieval", "prompt_name": "document"},
+            ("prompt", ""): {"task": "retrieval", "prompt_name": "document"},
         },
     ),
     MLEBEvaluationModelConfig(
@@ -63,23 +92,8 @@ MODEL_CONFIGS = [
         encode_kwargs={"task": "retrieval"},
         encode_kwargs_remap={
             ("prompt", "Query: "): {"task": "retrieval", "prompt_name": "query"},
-            ("prompt", "Passage: "): {"task": "retrieval", "prompt_name": "passage"},
-            ("prompt", ""): {"task": "retrieval", "prompt_name": "passage"},
-        },
-    ),
-    MLEBEvaluationModelConfig(
-        id="jinaai/jina-embeddings-v4",
-        provider="huggingface",
-        model_framework="sentence-transformer",
-        model_type="embedder",
-        batch_size=1,
-        dtype="bfloat16",
-        mteb_metadata=None,
-        trust_remote_code=True,
-        encode_kwargs_remap={
-            ("prompt", "Query: "): {"task": "retrieval", "prompt_name": "query"},
-            ("prompt", "Passage: "): {"task": "retrieval", "prompt_name": "passage"},
-            ("prompt", ""): {"task": "retrieval", "prompt_name": "passage"},
+            ("prompt", "Document: "): {"task": "retrieval", "prompt_name": "document"},
+            ("prompt", ""): {"task": "retrieval", "prompt_name": "document"},
         },
     ),
     # | Qwen
@@ -162,15 +176,6 @@ MODEL_CONFIGS = [
     # | Snowflake
     MLEBEvaluationModelConfig(
         id="Snowflake/snowflake-arctic-embed-l-v2.0",
-        provider="huggingface",
-        model_framework="sentence-transformer",
-        model_type="embedder",
-        batch_size=1,
-        mteb_metadata=None,
-        trust_remote_code=True,
-    ),
-    MLEBEvaluationModelConfig(
-        id="Snowflake/snowflake-arctic-embed-m-v2.0",
         provider="huggingface",
         model_framework="sentence-transformer",
         model_type="embedder",
@@ -417,6 +422,16 @@ MODEL_CONFIGS = [
         batch_size=1,
         amp_dtype="bfloat16",
         mteb_metadata=None,
+    ),
+    # | Hanno Labs
+    MLEBEvaluationModelConfig(
+        id="Hanno-Labs/dinghy-law-8b-v1",
+        provider="huggingface",
+        model_framework="sentence-transformer",
+        model_type="embedder",
+        batch_size=1,
+        mteb_metadata=None,
+        dtype="bfloat16",
     ),
 ]
 

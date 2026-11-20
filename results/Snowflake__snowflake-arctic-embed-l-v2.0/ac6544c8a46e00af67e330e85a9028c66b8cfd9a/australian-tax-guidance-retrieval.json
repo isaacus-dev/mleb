@@ -1,7 +1,7 @@
 {
   "dataset_revision": "c64c3baac6bfd5f934d2df6e5d42dcb7d87c8ba8",
   "task_name": "australian-tax-guidance-retrieval",
-  "mteb_version": "1.38.49",
+  "mteb_version": "2.27.18",
   "scores": {
     "test": [
       {
@@ -26,6 +26,7 @@
         "recall_at_20": 0.94643,
         "recall_at_100": 1.0,
         "recall_at_1000": 1.0,
+        "accuracy": 0.52679,
         "precision_at_1": 0.52679,
         "precision_at_3": 0.2619,
         "precision_at_5": 0.16786,
@@ -118,12 +119,12 @@
         "nauc_precision_at_20_max": 0.839824,
         "nauc_precision_at_20_std": 0.71796,
         "nauc_precision_at_20_diff1": 0.256648,
-        "nauc_precision_at_100_max": NaN,
-        "nauc_precision_at_100_std": NaN,
-        "nauc_precision_at_100_diff1": NaN,
-        "nauc_precision_at_1000_max": 1.0,
-        "nauc_precision_at_1000_std": 1.0,
-        "nauc_precision_at_1000_diff1": 1.0,
+        "nauc_precision_at_100_max": -1.0,
+        "nauc_precision_at_100_std": -1.0,
+        "nauc_precision_at_100_diff1": -1.0,
+        "nauc_precision_at_1000_max": NaN,
+        "nauc_precision_at_1000_std": NaN,
+        "nauc_precision_at_1000_diff1": NaN,
         "nauc_mrr_at_1_max": 0.144869,
         "nauc_mrr_at_1_std": -0.117112,
         "nauc_mrr_at_1_diff1": 0.495363,
@@ -145,14 +146,60 @@
         "nauc_mrr_at_1000_max": 0.199178,
         "nauc_mrr_at_1000_std": 0.009098,
         "nauc_mrr_at_1000_diff1": 0.384679,
+        "hit_rate_at_1": 0.52679,
+        "hit_rate_at_3": 0.78571,
+        "hit_rate_at_5": 0.83929,
+        "hit_rate_at_10": 0.90179,
+        "hit_rate_at_20": 0.94643,
+        "hit_rate_at_100": 1.0,
+        "hit_rate_at_1000": 1.0,
         "main_score": 0.72396,
         "hf_subset": "default",
         "languages": [
           "eng-Latn"
-        ]
+        ],
+        "mteb_version": "2.27.18"
       }
     ]
   },
-  "evaluation_time": 6.690587759017944,
-  "kg_co2_emissions": null
+  "evaluation_time": 12.554085369687527,
+  "kg_co2_emissions": null,
+  "date": 1795148233.876337,
+  "evaluation_phases": [
+    {
+      "name": "Data loading",
+      "start": 4.27616760134697e-06,
+      "end": 7.438032795209438,
+      "split": "",
+      "subset": ""
+    },
+    {
+      "name": "Dataset transform",
+      "start": 7.438040066044778,
+      "end": 7.438041348010302,
+      "split": "",
+      "subset": ""
+    },
+    {
+      "name": "Encoding queries",
+      "start": 7.459687843220308,
+      "end": 8.10818709502928,
+      "split": "test",
+      "subset": "default"
+    },
+    {
+      "name": "Searching corpus",
+      "start": 8.10930813010782,
+      "end": 12.514173622010276,
+      "split": "test",
+      "subset": "default"
+    },
+    {
+      "name": "Scoring",
+      "start": 12.515086034080014,
+      "end": 12.549299226142466,
+      "split": "test",
+      "subset": "default"
+    }
+  ]
 }

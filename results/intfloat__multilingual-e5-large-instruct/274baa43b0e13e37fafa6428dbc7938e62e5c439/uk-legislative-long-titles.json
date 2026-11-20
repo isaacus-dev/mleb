@@ -1,7 +1,7 @@
 {
   "dataset_revision": "436d6a79d06cac556799e9e0be54a6fb90bf7182",
   "task_name": "uk-legislative-long-titles",
-  "mteb_version": "1.38.49",
+  "mteb_version": "2.27.18",
   "scores": {
     "test": [
       {
@@ -26,6 +26,7 @@
         "recall_at_20": 0.98718,
         "recall_at_100": 1.0,
         "recall_at_1000": 1.0,
+        "accuracy": 0.85897,
         "precision_at_1": 0.85897,
         "precision_at_3": 0.30769,
         "precision_at_5": 0.18462,
@@ -121,9 +122,9 @@
         "nauc_precision_at_100_max": 1.0,
         "nauc_precision_at_100_std": 1.0,
         "nauc_precision_at_100_diff1": 1.0,
-        "nauc_precision_at_1000_max": 1.0,
-        "nauc_precision_at_1000_std": 1.0,
-        "nauc_precision_at_1000_diff1": 1.0,
+        "nauc_precision_at_1000_max": NaN,
+        "nauc_precision_at_1000_std": NaN,
+        "nauc_precision_at_1000_diff1": NaN,
         "nauc_mrr_at_1_max": 0.869597,
         "nauc_mrr_at_1_std": 0.726653,
         "nauc_mrr_at_1_diff1": 0.905329,
@@ -145,14 +146,60 @@
         "nauc_mrr_at_1000_max": 0.874782,
         "nauc_mrr_at_1000_std": 0.71115,
         "nauc_mrr_at_1000_diff1": 0.890905,
+        "hit_rate_at_1": 0.85897,
+        "hit_rate_at_3": 0.92308,
+        "hit_rate_at_5": 0.92308,
+        "hit_rate_at_10": 0.97436,
+        "hit_rate_at_20": 0.98718,
+        "hit_rate_at_100": 1.0,
+        "hit_rate_at_1000": 1.0,
         "main_score": 0.91333,
         "hf_subset": "default",
         "languages": [
           "eng-Latn"
-        ]
+        ],
+        "mteb_version": "2.27.18"
       }
     ]
   },
-  "evaluation_time": 4.989961862564087,
-  "kg_co2_emissions": null
+  "evaluation_time": 10.354131208965555,
+  "kg_co2_emissions": null,
+  "date": 1795149951.255104,
+  "evaluation_phases": [
+    {
+      "name": "Data loading",
+      "start": 4.046130925416946e-06,
+      "end": 7.34365554805845,
+      "split": "",
+      "subset": ""
+    },
+    {
+      "name": "Dataset transform",
+      "start": 7.343664541142061,
+      "end": 7.343666665023193,
+      "split": "",
+      "subset": ""
+    },
+    {
+      "name": "Encoding queries",
+      "start": 7.35975134302862,
+      "end": 7.9202973551582545,
+      "split": "test",
+      "subset": "default"
+    },
+    {
+      "name": "Searching corpus",
+      "start": 7.921336386119947,
+      "end": 10.307476982008666,
+      "split": "test",
+      "subset": "default"
+    },
+    {
+      "name": "Scoring",
+      "start": 10.308113854145631,
+      "end": 10.348209019051865,
+      "split": "test",
+      "subset": "default"
+    }
+  ]
 }

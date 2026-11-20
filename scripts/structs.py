@@ -55,7 +55,7 @@ class MLEBEvaluationModelConfig(msgspec.Struct):
     encode_kwargs_remap: dict[tuple[str, Any], dict[str, Any]] | None = None
     """A mapping of keyword arguments (formatted as `(key, value)` tuples) of the model's `encode` method to replacement arguments.
     
-    This parameter is most useful for models requiring custom keyword arguments to be passed to handle different embedding tasks, for example, `jinaai/jina-embeddings-v4` (which requires setting custom `task` and `prompt_name` arguments).
+    This parameter is most useful for models requiring custom keyword arguments to be passed to handle different embedding tasks, for example, `jinaai/jina-embeddings-v5-text-small` (which requires setting custom `task` and `prompt_name` arguments).
 
     Currently, this parameter can only be used with `sentence-transformer` models."""
 

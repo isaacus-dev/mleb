@@ -1,0 +1,40 @@
+{
+    "loader_kwargs": {},
+    "name": "Hanno-Labs/dinghy-law-8b-v1",
+    "revision": "8a2d25a2c845f0e3001e3198c71b2a0db4eee27e",
+    "release_date": null,
+    "languages": null,
+    "n_parameters": null,
+    "n_active_parameters_override": null,
+    "n_embedding_parameters": 536870912,
+    "memory_usage_mb": null,
+    "max_tokens": 8192,
+    "embed_dim": 4096,
+    "license": null,
+    "open_weights": null,
+    "public_training_code": null,
+    "public_training_data": null,
+    "framework": [
+        "Sentence Transformers",
+        "PyTorch"
+    ],
+    "reference": null,
+    "similarity_fn_name": "cosine",
+    "use_instructions": null,
+    "training_datasets": null,
+    "adapted_from": "Hanno-Labs/dinghy-law-8b-v1",
+    "superseded_by": null,
+    "modalities": [
+        "text"
+    ],
+    "model_type": [
+        "dense"
+    ],
+    "citation": null,
+    "contacts": null,
+    "experiment_kwargs": null,
+    "output_dtypes": "float32",
+    "extra_requirements_groups": null,
+    "loader": "SentenceTransformerEncoderWrapper",
+    "is_cross_encoder": false
+}

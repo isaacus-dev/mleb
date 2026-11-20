@@ -71,6 +71,13 @@ MLEB_DATASETS = [
         link="https://huggingface.co/datasets/isaacus/mteb-barexam-qa",
     ),
     MLEBDataset(
+        id="lexam",
+        name="LEXam",
+        creator="ETH Zurich",
+        category=MLEBDatasetDocumentCategory.JUDICIAL,
+        link="https://huggingface.co/datasets/isaacus/mleb-lexam",
+    ),
+    MLEBDataset(
         id="scalr",
         name="SCALR",
         creator="Faiz Surani and Varun Iyer",
@@ -215,6 +222,12 @@ MLEB_MODEL_PROVIDERS = [
         link="https://free.law/",
         logo="https://media.isaacus.com/third-parties/icons/freelaw.png",
     ),
+    MLEBModelProvider(
+        id="hanno-labs",
+        name="Hanno Labs",
+        link="https://huggingface.co/Hanno-Labs",
+        logo="https://media.isaacus.com/third-parties/icons/hanno-labs.png",
+    ),
 ]
 
 MLEB_MODEL_PROVIDERS = {p.id: p for p in MLEB_MODEL_PROVIDERS}
@@ -222,6 +235,15 @@ MLEB_MODEL_PROVIDERS = {p.id: p for p in MLEB_MODEL_PROVIDERS}
 MLEB_MODELS = [
     # Embedders
     # | Isaacus
+    MLEBModel(
+        id="isaacus/kanon-2.5-embedder",
+        name="Kanon 2.5 Embedder",
+        provider=MLEB_MODEL_PROVIDERS["isaacus"],
+        open_source=False,
+        embedding_dimensions=1792,
+        context_window=16384,
+        link="https://docs.isaacus.com/models/introduction#embedding",
+    ),
     MLEBModel(
         id="isaacus/kanon-2-embedder",
         name="Kanon 2 Embedder",
@@ -382,15 +404,6 @@ MLEB_MODELS = [
         context_window=8_192,
         link="https://huggingface.co/Snowflake/snowflake-arctic-embed-l-v2.0",
     ),
-    MLEBModel(
-        id="Snowflake/snowflake-arctic-embed-m-v2.0",
-        name="Snowflake Arctic Embed M v2.0",
-        provider=MLEB_MODEL_PROVIDERS["snowflake"],
-        open_source=True,
-        embedding_dimensions=768,
-        context_window=8_192,
-        link="https://huggingface.co/Snowflake/snowflake-arctic-embed-m-v2.0",
-    ),
     # | OpenAI
     MLEBModel(
         id="openai/text-embedding-3-large",
@@ -457,15 +470,6 @@ MLEB_MODELS = [
         context_window=32_768,
         link="https://huggingface.co/jinaai/jina-embeddings-v5-text-nano",
     ),
-    MLEBModel(
-        id="jinaai/jina-embeddings-v4",
-        name="Jina Embeddings v4",
-        provider=MLEB_MODEL_PROVIDERS["jinaai"],
-        open_source=True,
-        embedding_dimensions=2048,
-        context_window=32_768,
-        link="https://huggingface.co/jinaai/jina-embeddings-v4",
-    ),
     # | Free Law
     MLEBModel(
         id="freelawproject/modernbert-embed-base_finetune_512",
@@ -475,6 +479,16 @@ MLEB_MODELS = [
         embedding_dimensions=768,
         context_window=8_192,
         link="https://huggingface.co/freelawproject/modernbert-embed-base_finetune_512",
+    ),
+    # | Hanno Labs
+    MLEBModel(
+        id="Hanno-Labs/dinghy-law-8b-v1",
+        name="Dinghy Law 8B v1",
+        provider=MLEB_MODEL_PROVIDERS["hanno-labs"],
+        open_source=True,
+        embedding_dimensions=4096,
+        context_window=8_192,
+        link="https://huggingface.co/Hanno-Labs/dinghy-law-8b-v1",
     ),
 ]
 

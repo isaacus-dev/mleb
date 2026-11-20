@@ -11,20 +11,24 @@ import numpy as np
 import torch
 import isaacus
 
-from mteb import ModelMeta, TaskMetadata
+from mteb import TaskMetadata
 from tqdm import tqdm
 from dotenv import load_dotenv
 from models import MODEL_CONFIGS
 from structs import MLEBEvaluationModelConfig, MLEBEvaluationDatasetConfig
-from mteb.overview import TASKS_REGISTRY
+from mteb.types import PromptType
+from torch.utils.data import DataLoader
 from sentence_transformers import SentenceTransformer
-from mteb.encoder_interface import PromptType
+from mteb.models.model_meta import ModelMeta
+from mteb.abstasks.retrieval import AbsTaskRetrieval
+from mteb.models.abs_encoder import AbsEncoder
 
 logger = logging.getLogger(__name__)
 
 MODEL_IDS = [
     # Embedders
     # # | Isaacus
+    "kanon-2.5-embedder",
     # "kanon-2-embedder",
     # # | Voyage
     # "voyage-4-large",
@@ -35,9 +39,8 @@ MODEL_IDS = [
     # "voyage-3.5-lite",
     # "voyage-law-2",
     # | Jina
-    "jinaai/jina-embeddings-v5-text-small",
-    "jinaai/jina-embeddings-v5-text-nano",
-    # "jinaai/jina-embeddings-v4",
+    # "jinaai/jina-embeddings-v5-text-small",
+    # "jinaai/jina-embeddings-v5-text-nano",
     # # | Qwen
     # "Qwen/Qwen3-Embedding-0.6B",
     # "Qwen/Qwen3-Embedding-4B",
@@ -53,7 +56,6 @@ MODEL_IDS = [
     # "google/embeddinggemma-300m",
     # # | Snowflake
     # "Snowflake/snowflake-arctic-embed-l-v2.0",
-    # "Snowflake/snowflake-arctic-embed-m-v2.0",
     # # | OpenAI
     # "text-embedding-3-large",
     # "text-embedding-3-small",
@@ -63,18 +65,25 @@ MODEL_IDS = [
     # "ibm-granite/granite-embedding-small-english-r2",
     # # | Free Law
     # "freelawproject/modernbert-embed-base_finetune_512",
+    # | Hanno Labs
+    "Hanno-Labs/dinghy-law-8b-v1",
 ]
 
 EVALUATION_DATASET_CONFIGS = (
     MLEBEvaluationDatasetConfig(
         name="legal-rag-bench",
         id="isaacus/mleb-legal-rag-bench",
-        revision="ca0f1732432ad623ba6172b15e8c726b76e50fad",
+        revision="f84b7690f9b7c90fa86dd2ed90e2d24a6d1f3c16",
     ),
     MLEBEvaluationDatasetConfig(
         name="bar-exam-qa",
         id="isaacus/mteb-barexam-qa",
         revision="dd157bbfa479359488c656981e3999da6f42e4e9",
+    ),
+    MLEBEvaluationDatasetConfig(
+        name="lexam",
+        id="isaacus/mleb-lexam",
+        revision="d653831601c861cd02df97d75083d827be62cdad",
     ),
     MLEBEvaluationDatasetConfig(
         name="scalr",
@@ -129,13 +138,10 @@ EVALUATION_DATASET_CONFIGS = (
 )
 
 
-def _get_mteb_task(dataset_config: MLEBEvaluationDatasetConfig) -> mteb.AbsTaskRetrieval:
+def _get_mteb_task(dataset_config: MLEBEvaluationDatasetConfig) -> AbsTaskRetrieval:
     """Resolve an MLEB evaluation dataset config to an MTEB task."""
 
-    if dataset_config.name in TASKS_REGISTRY:
-        return mteb.get_task(dataset_config.name)
-
-    class MLEBEvaluationTaskRetrieval(mteb.AbsTaskRetrieval):
+    class MLEBEvaluationTaskRetrieval(AbsTaskRetrieval):
         metadata = TaskMetadata(
             name=dataset_config.name,
             dataset={
@@ -159,12 +165,16 @@ def _get_mteb_task(dataset_config: MLEBEvaluationDatasetConfig) -> mteb.AbsTaskR
             sample_creation="found",
         )
 
-    TASKS_REGISTRY[dataset_config.name] = MLEBEvaluationTaskRetrieval
-
-    return mteb.get_task(dataset_config.name)
+    return MLEBEvaluationTaskRetrieval()
 
 
-class MTEBEmbedderForLangchain(torch.nn.Module):
+def _get_texts(inputs: DataLoader) -> list[str]:
+    """Collect the texts of an MTEB input data loader."""
+
+    return [text for batch in inputs for text in batch["text"]]
+
+
+class MTEBEmbedderForLangchain(AbsEncoder):
     """An MTEB-compatible model wrapper for LangChain-compatible embedding models."""
 
     def __init__(self, model_config: MLEBEvaluationModelConfig) -> None:
@@ -210,9 +220,9 @@ class MTEBEmbedderForLangchain(torch.nn.Module):
 
         self.mteb_model_meta = ModelMeta(**self.model_config.mteb_metadata)
 
-    def encode(
-        self, sentences: list[str], prompt_type: PromptType | None = None, convert_to_tensor: bool = False, **kwargs
-    ) -> np.ndarray | torch.Tensor:
+    def encode(self, inputs: DataLoader, *, prompt_type: PromptType | None = None, **kwargs) -> np.ndarray:
+        sentences = _get_texts(inputs)
+
         match prompt_type:
             case PromptType.query:
                 embeddings = [self.client.embed_query(sentence) for sentence in sentences]
@@ -221,19 +231,16 @@ class MTEBEmbedderForLangchain(torch.nn.Module):
                 embeddings = [
                     embedding
                     for batch in itertools.batched(sentences, self.model_config.batch_size)
-                    for embedding in self.client.embed_documents(batch)
+                    for embedding in self.client.embed_documents(list(batch))
                 ]
 
             case _:
                 raise ValueError(f"Unsupported prompt type: {prompt_type}")
 
-        if convert_to_tensor:
-            return torch.tensor(embeddings)
-
         return np.array(embeddings)
 
 
-class MTEBEmbedderForIsaacus(torch.nn.Module):
+class MTEBEmbedderForIsaacus(AbsEncoder):
     """An MTEB-compatible model wrapper for Isaacus embedding models."""
 
     def __init__(self, model_config: MLEBEvaluationModelConfig) -> None:
@@ -271,9 +278,8 @@ class MTEBEmbedderForIsaacus(torch.nn.Module):
             case _:
                 raise ValueError(f"`MTEBEmbedderForIsaacus` does not support the prompt type `{prompt_type}`.")
 
-    def encode(
-        self, sentences: list[str], prompt_type: PromptType | None = None, convert_to_tensor: bool = False, **kwargs
-    ) -> np.ndarray | torch.Tensor:
+    def encode(self, inputs: DataLoader, *, prompt_type: PromptType | None = None, **kwargs) -> np.ndarray:
+        sentences = _get_texts(inputs)
         task_type = self._get_task_type(prompt_type)
 
         embeddings = [
@@ -283,21 +289,15 @@ class MTEBEmbedderForIsaacus(torch.nn.Module):
             )  # NOTE It is actually much less efficient to not be batching queries, however, we do so to ensure inference time comparisons are fair with other models using the Langchain API which, for whatever reason, unfortunately, does not support batching queries.
             for embedding in self.client.embeddings.create(
                 model=self.model_config.id,
-                texts=batch,
+                texts=list(batch),
                 task=task_type,
             ).embeddings
         ]
 
-        if convert_to_tensor:
-            embeddings = torch.tensor(embeddings)
-
-        else:
-            embeddings = np.array(embeddings)
-
-        return embeddings
+        return np.array(embeddings)
 
 
-def _get_mteb_evaluator(model_config: MLEBEvaluationModelConfig) -> torch.nn.Module:
+def _get_mteb_evaluator(model_config: MLEBEvaluationModelConfig) -> AbsEncoder | SentenceTransformer:
     """Get an MTEB-compatible evaluator for the model."""
 
     torch.backends.cuda.matmul.allow_tf32 = True
@@ -398,7 +398,7 @@ def _get_mteb_evaluator(model_config: MLEBEvaluationModelConfig) -> torch.nn.Mod
 def evaluate_model(
     model_config: MLEBEvaluationModelConfig,
     dataset_configs: list[MLEBEvaluationDatasetConfig] = EVALUATION_DATASET_CONFIGS,
-    output_dir: str | None = str(Path(__file__).parent.parent / "results"),
+    cache_dir: str | None = str(Path(__file__).parent.parent),
     progress: bool = True,
 ) -> dict[str, dict[str, float]]:
     """Evaluate a model on the MLEB evaluation datasets.
@@ -406,7 +406,7 @@ def evaluate_model(
     Args:
         model_config: The model to evaluate.
         dataset_configs: The datasets to evaluate on. Defaults to all MLEB evaluation datasets.
-        output_dir: The directory to save the results to. If None, results are not saved. Defaults a folder named 'results' in the parent folder containing this script.
+        cache_dir: The directory whose `results` folder the results are saved to. If None, results are not saved. Defaults to the parent folder of the folder containing this script.
 
     Returns:
         A dictionary mapping dataset names to their evaluation results.
@@ -414,6 +414,7 @@ def evaluate_model(
 
     # Load the model.
     model = _get_mteb_evaluator(model_config)
+    cache = mteb.ResultCache(cache_path=cache_dir) if cache_dir else None
 
     # Evaluate on each dataset.
     results = {}
@@ -423,11 +424,9 @@ def evaluate_model(
 
         task = _get_mteb_task(dataset_config)
 
-        task_results = list(
-            mteb.MTEB(tasks=[task])
-            .run(model, output_folder=output_dir, verbosity=0, progress_bar=False)[0]
-            .scores.values()
-        )[0][0]
+        task_results = (
+            mteb.evaluate(model, task, cache=cache, show_progress_bar=False).task_results[0].scores["test"][0]
+        )
 
         set_scores = {
             k: float(v) for k, v in task_results.items() if isinstance(v, (int, float, np.integer, np.floating))
