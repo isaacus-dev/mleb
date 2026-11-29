@@ -1,7 +1,7 @@
 ## Changelog 🔄
 All notable changes to the Massive Legal Embedding Benchmark (MLEB) will be documented here. This project adheres to [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [Semantic Versioning](https://semver.org/spec/v2.0.0.html). A new major version means scores are not comparable with the previous major version's, because datasets were added, removed, or replaced, or because the evaluation method changed. A new minor version means models were added, removed, or renamed.
 
-## [3.0.0] - Unreleased
+## [3.0.0] - 2026-11-29
 ### Added
 - Added the LEXam dataset, bringing MLEB to 13 datasets.
 - Added Kanon 2.5 Embedder.
